@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Money Tracker - Divyanshi</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{margin:0;background:#111418;color:#E5E7EB;padding:15px;min-height:100vh}
+.top{text-align:center}.top p{color:#A8B2BF}
+.cards{display:flex;gap:10px;margin:15px auto;max-width:500px}
+.c{flex:1;background:#1A1F26;border:1px solid #2C333D;padding:15px;border-radius:15px;text-align:center}
+.c h2{margin:5px 0}.c small{color:#A8B2BF}
+.green{color:#A9C2A9}.red{color:#C2A9A9}.blue{color:#A9BCD2}
+.box{background:#1A1F26;border:1px solid #2C333D;padding:18px;border-radius:16px;max-width:500px;margin:auto}
+input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #343B45;background:#12161C;color:#F3F4F6}
+.btn{width:48%;padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
+.item{background:#12161C;border:1px solid #2C333D;padding:12px;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}
+.item small{color:#A8B2BF}
+.del{background:#3A2E2E;color:#E5CFCF;border:none;padding:6px 10px;border-radius:8px;cursor:pointer}
+.filter button{background:#2A313A;color:#E5E7EB;border:none;padding:8px 12px;border-radius:20px;margin:3px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="top"><h1>💰 My Money Tracker</h1><p>By Divyanshi Priya | Smart Money Management</p></div>
+<div class="cards">
+<div class="c"><small>Balance</small><h2 class="blue" id="bal">₹0</h2></div>
+<div class="c"><small>Income</small><h2 class="green" id="inc">₹0</h2></div>
+<div class="c"><small>Expense</small><h2 class="red" id="exp">₹0</h2></div>
+</div>
+<div class="box">
+<h3>➕ Add Transaction</h3>
+<input id="title" placeholder="What was it for? Eg: Pocket money, Pizza">
+<input id="amt" type="number" placeholder="Amount - Eg: 500">
+<select id="type"><option value="income">💚 Income (Received)</option><option value="expense">❤️ Expense (Spent)</option></select>
+<select id="cat"><option>🍕 Food</option><option>🚗 Travel</option><option>🛍️ Shopping</option><option>📚 Study</option><option>💼 Salary / Pocket Money</option><option>✨ Other</option></select>
+<button class="btn" style="background:#8FA98F;color:#111418" onclick="addTx()">Add ✅</button>
+<button class="btn" style="background:#3A2E2E;color:#E5CFCF" onclick="clearAll()">Clear All 🗑️</button>
+<h3 style="margin-top:20px">📋 History</h3>
+<div class="filter">
+<button onclick="filterTx('all')">All</button>
+<button onclick="filterTx('income')">Income</button>
+<button onclick="filterTx('expense')">Expense</button>
+</div>
+<div id="list"></div>
+<p id="empty" style="text-align:center;color:#8B95A3">Nothing here yet, add one above!</p>
+</div>
+<script>
+let txs=JSON.parse(localStorage.getItem('divyanshi_money')||'[]');
+let filter='all';
+function save(){localStorage.setItem('divyanshi_money',JSON.stringify(txs));render();}
+function addTx(){
+let t=document.getElementById('title').value.trim();
+let a=parseFloat(document.getElementById('amt').value);
+let ty=document.getElementById('type').value;
+let c=document.getElementById('cat').value;
+if(!t||!a||a<=0){alert('Please fill both Title and Amount!');return;}
+txs.unshift({t,a,ty,c,date:new Date().toLocaleDateString()});
+document.getElementById('title').value='';document.getElementById('amt').value='';
+save();
+}
+function delTx(i){txs.splice(i,1);save();}
+function clearAll(){if(confirm('Delete everything?')){txs=[];save();}}
+function filterTx(f){filter=f;render();}
+function render(){
+let inc=0,exp=0;
+txs.forEach(x=>{if(x.ty=='income')inc+=x.a;else exp+=x.a;});
+document.getElementById('bal').innerText='₹'+(inc-exp);
+document.getElementById('inc').innerText='₹'+inc;
+document.getElementById('exp').innerText='₹'+exp;
+let list=document.getElementById('list');list.innerHTML='';
+let show=txs.filter(x=>filter=='all'||x.ty==filter);
+document.getElementById('empty').style.display=show.length?'none':'block';
+show.forEach(x=>{
+let realIdx=txs.indexOf(x);
+list.innerHTML+=`<div class="item"><div><b>${x.t}</b><br><small>${x.c} • ${x.date}</small></div><div style="text-align:right"><b class="${x.ty=='income'?'green':'red'}">${x.ty=='income'?'+':'-'}₹${x.a}</b><br><button class="del" onclick="delTx(${realIdx})">Delete</button></div></div>`;
+});
+}
+render();
+</script>
+</body>
+</html>
