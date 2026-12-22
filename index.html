@@ -6,19 +6,19 @@
 <title>Money Tracker - Divyanshi</title>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Arial}
-body{margin:0;background:#111418;color:#E5E7EB;padding:15px;min-height:100vh}
-.top{text-align:center}.top p{color:#A8B2BF}
+body{margin:0;background:#F4F1EA;color:#1F2A2E;padding:15px;min-height:100vh}
+.top{text-align:center}.top h1{color:#14665A}.top p{color:#6B7A7E}
 .cards{display:flex;gap:10px;margin:15px auto;max-width:500px}
-.c{flex:1;background:#1A1F26;border:1px solid #2C333D;padding:15px;border-radius:15px;text-align:center}
-.c h2{margin:5px 0}.c small{color:#A8B2BF}
-.green{color:#A9C2A9}.red{color:#C2A9A9}.blue{color:#A9BCD2}
-.box{background:#1A1F26;border:1px solid #2C333D;padding:18px;border-radius:16px;max-width:500px;margin:auto}
-input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #343B45;background:#12161C;color:#F3F4F6}
+.c{flex:1;background:#FFFFFF;border:1px solid #E3DDD2;padding:15px;border-radius:15px;text-align:center;box-shadow:0 4px 14px rgba(31,42,46,.06)}
+.c h2{margin:5px 0}.c small{color:#6B7A7E}
+.green{color:#177E70}.red{color:#C25E4A}.blue{color:#B07D2B}
+.box{background:#FFFFFF;border:1px solid #E3DDD2;padding:18px;border-radius:16px;max-width:500px;margin:auto;box-shadow:0 4px 14px rgba(31,42,46,.06)}
+input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #D8D2C4;background:#FBF9F4;color:#1F2A2E}
 .btn{width:48%;padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
-.item{background:#12161C;border:1px solid #2C333D;padding:12px;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}
-.item small{color:#A8B2BF}
-.del{background:#3A2E2E;color:#E5CFCF;border:none;padding:6px 10px;border-radius:8px;cursor:pointer}
-.filter button{background:#2A313A;color:#E5E7EB;border:none;padding:8px 12px;border-radius:20px;margin:3px;cursor:pointer}
+.item{background:#FBF9F4;border:1px solid #E3DDD2;padding:12px;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}
+.item small{color:#6B7A7E}
+.del{background:#F6E3DE;color:#A34A38;border:none;padding:6px 10px;border-radius:8px;cursor:pointer}
+.filter button{background:#E7EFEC;color:#14665A;border:none;padding:8px 12px;border-radius:20px;margin:3px;cursor:pointer;font-weight:bold}
 </style>
 </head>
 <body>
@@ -34,8 +34,8 @@ input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px 
 <input id="amt" type="number" placeholder="Amount - Eg: 500">
 <select id="type"><option value="income">💚 Income (Received)</option><option value="expense">❤️ Expense (Spent)</option></select>
 <select id="cat"><option>🍕 Food</option><option>🚗 Travel</option><option>🛍️ Shopping</option><option>📚 Study</option><option>💼 Salary / Pocket Money</option><option>✨ Other</option></select>
-<button class="btn" style="background:#8FA98F;color:#111418" onclick="addTx()">Add ✅</button>
-<button class="btn" style="background:#3A2E2E;color:#E5CFCF" onclick="clearAll()">Clear All 🗑️</button>
+<button class="btn" style="background:#14665A;color:white" onclick="addTx()">Add ✅</button>
+<button class="btn" style="background:#F6E3DE;color:#A34A38" onclick="clearAll()">Clear All 🗑️</button>
 <h3 style="margin-top:20px">📋 History</h3>
 <div class="filter">
 <button onclick="filterTx('all')">All</button>
@@ -43,7 +43,7 @@ input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px 
 <button onclick="filterTx('expense')">Expense</button>
 </div>
 <div id="list"></div>
-<p id="empty" style="text-align:center;color:#8B95A3">Nothing here yet, add one above!</p>
+<p id="empty" style="text-align:center;color:#8A979B">Nothing here yet, add one above!</p>
 </div>
 <script>
 let txs=JSON.parse(localStorage.getItem('divyanshi_money')||'[]');
